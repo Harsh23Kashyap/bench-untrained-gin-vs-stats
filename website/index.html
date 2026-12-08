@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Untrained graph baselines, checked graph by graph</title>
+  <meta name="description" content="An independent reimplementation of the untrained GIN and statistics baselines from Graph Contrastive Learning versus Untrained Baselines, with a graph-by-graph bench.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The file with the study's numbers did not arrive or could not be read, so nothing below is shown.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <p class="kicker">An independent study of arXiv 2509.01541v1</p>
+          <h1 id="q">Does a frozen, untrained GIN know anything that a 7-number graph summary does not?</h1>
+          <p class="paper-line"><strong>What the paper showed.</strong> Under the embedding probe (frozen encoder, linear SVM), Table 2 reports that a randomly initialised GIN reaches 74.61 on PROTEINS and a handcrafted statistics vector reaches 73.80, close to trained contrastive methods.</p>
+          <p class="finding"><strong>What we measured on PROTEINS.</strong> Adding the untrained GIN to the statistics vector raised accuracy by <span class="fig">+3.61</span> points on 1,113 graphs over 5 seeds (95% CI +1.33 to +5.89). The control, statistics alone on the same folds, scored 70.51. The interval is wider than our sealed precision floor of 2.0 points, so we call it inconclusive.</p>
+          <p><a class="action" href="#bench" id="open-case">Inspect this graph on the bench</a></p>
+        </div>
+        <figure class="lead-case" aria-labelledby="lead-cap">
+          <div id="lead-strip"></div>
+          <figcaption id="lead-cap">One saved PROTEINS graph: its degree strip (what the statistics vector sees) and which arm got it right on each seed.</figcaption>
+        </figure>
+      </section>
+
+      <div class="halves">
+        <section aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: untrained baselines in Table 2</h2>
+          <p>Khanna, Gökmen, Kondor and Vitelli asked whether graph contrastive learning beats encoders that were never trained, and how the answer depends on dataset size. Their test is the standard embedding probe: freeze an encoder, turn each graph into a vector, and train only a linear SVM on top with 10-fold cross-validation.</p>
+          <p>Two of their baselines need no training at all. One is a 3-layer GIN with random weights. The other is 7 numbers per graph: node count, mean degree and a 5-bin degree histogram. On several datasets these match the trained methods, which the authors read as a sign that simple graph statistics explain part of the reported gains.</p>
+        </section>
+        <section aria-labelledby="ours-h">
+          <h2 id="ours-h">Our study: the same two baselines, reimplemented</h2>
+          <p>No author code was released, so we rebuilt both baselines in numpy and scikit-learn from the paper's text and ran them on this laptop. Then we asked a question the paper does not: does the GIN add anything once the statistics are already in the probe? Each graph is scored by the statistics arm and by the statistics-plus-GIN arm on the same folds, so the two can be compared graph by graph.</p>
+          <p>We sealed the analysis plan before the run, including a tie margin of 3.0 points and a precision floor of 2.0 points on the interval half-width.</p>
+        </section>
+      </div>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Graph bench: pick a graph, read its seed grid, compare, export</h2>
+        <div class="bench-controls">
+          <fieldset class="switch">
+            <legend>Dataset</legend>
+            <label><input type="radio" name="dataset" value="PROTEINS" checked> PROTEINS</label>
+            <label><input type="radio" name="dataset" value="IMDB-BINARY"> IMDB-BINARY</label>
+          </fieldset>
+          <p class="hint" id="bench-hint"></p>
+        </div>
+        <div class="bench-grid">
+          <div class="case-list scroll-region" role="region" aria-label="Graphs where the arms disagree" tabindex="0">
+            <ul id="cases"></ul>
+          </div>
+          <div class="evidence" aria-live="polite">
+            <h3 id="case-title">Selected graph</h3>
+            <div id="case-strip"></div>
+            <p class="playline">
+              <button id="play" type="button">Step through the seeds</button>
+              <span id="playstate">paused</span>
+            </p>
+            <label class="compare">Compare with
+              <select id="compare"></select>
+            </label>
+            <div id="compare-strip"></div>
+            <p><button id="export" type="button">Export this case as JSON</button></p>
+            <p class="small">The file carries the data hash and claim ids; <code>website/tools/check_export.py</code> checks it against the saved run files.</p>
+          </div>
+        </div>
+        <figure class="chart" aria-labelledby="chart-h">
+          <h3 id="chart-h">Statistics plus GIN minus statistics, 5 seeds per dataset (95% CI)</h3>
+          <div id="chart"></div>
+          <figcaption>The shaded band is the sealed tie margin of 3.0 points. Both intervals sit above 0; both are wider than the precision floor of 2.0 points, so both are inconclusive under the plan.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="ext-h">
+        <h2 id="ext-h">Our extension on PROTEINS and IMDB-BINARY: the paired difference</h2>
+        <ul class="claims">
+          <li data-claim="C1"></li>
+          <li data-claim="C2"></li>
+          <li data-claim="C3"></li>
+          <li data-claim="C4"></li>
+          <li data-claim="C5"></li>
+          <li data-claim="C6"></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="rep-h">
+        <h2 id="rep-h">Our reproduction against Table 2 on PROTEINS and IMDB-BINARY</h2>
+        <ul class="claims">
+          <li data-claim="C7"></li>
+          <li data-claim="C8"></li>
+        </ul>
+        <p>The IMDB-BINARY ordering is the one place where our setup and the paper's part ways. The paper does not define its histogram bins or the node input for unlabelled graphs, and our statistics vector is our best reading of the text. A weaker control would also enlarge every gain in the extension above.</p>
+      </section>
+
+      <section aria-labelledby="dev-h">
+        <h2 id="dev-h">MUTAG development slice</h2>
+        <ul class="claims"><li data-claim="C9"></li></ul>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-h">
+        <h2 id="more-h">Methods, checks, limits and sources</h2>
+        <details>
+          <summary>Methods</summary>
+          <p>Frozen 3-layer GIN with random uniform weights, sum pooling of every layer, concatenated. Statistics: node count, mean degree and the share of nodes in 5 equal-width degree bins. Probe: standardised features, linear SVM with C chosen by inner cross-validation, 10 stratified folds, 5 seeds; one seed sets both the GIN weights and the folds.</p>
+        </details>
+        <details>
+          <summary>Validation and rerun</summary>
+          <ul class="claims"><li data-claim="C10"></li><li data-claim="C11"></li><li data-claim="C12"></li></ul>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>This is a reimplementation, not the authors' code, and it covers 2 datasets and one encoder. No contrastive method was retrained. The statistics vector is a guess at an unstated definition. The bench lists only graphs where the arms disagree on at least 4 of 5 seeds, the first 8 of each kind by file order, so it shows disagreement, not typical graphs.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Khanna, Gökmen, Kondor, Vitelli, Graph Contrastive Learning versus Untrained Baselines: The Role of Dataset Size, <a href="https://arxiv.org/abs/2509.01541v1">arXiv 2509.01541v1</a>.</li>
+            <li>Data: <a href="https://chrsmrrs.github.io/datasets/">TU Dortmund graph datasets</a> (PROTEINS, IMDB-BINARY, MUTAG).</li>
+            <li>Software: numpy, scipy and scikit-learn (BSD licenses), Vite (MIT).</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Graph Contrastive Learning versus Untrained Baselines: The Role of Dataset Size; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

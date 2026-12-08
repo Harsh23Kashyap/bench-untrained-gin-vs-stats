@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-05T16:41:12+0530",
+ "files": {
+  "PROTOCOL.md": "2ffd827befcd798e30c0a1dadd2f0c1d8c216efc767deab0722daa8266746b93",
+  "environment/pyproject.toml": "495a9c584b8a987e7eb55f2f0342f0dd4283bcb9a2b921fec8662966dc87852c",
+  "environment/uv.lock": "6bbd9563453d899622b2c2882ca4e65a5d71df58a151b790466d48acf2ba1c1e",
+  "scripts/analyze.py": "626ab424b3bc2749c50922c7640d79f6483bbc11db754938a3e34902eda00bd2",
+  "scripts/endpoint.py": "c2102a3b13fc7c9ccfd8f2f3bb41bf9a45ec7d986372288b55b05ec30125cb96",
+  "scripts/run_extension.py": "7ab4dc7db28a4a34bb661c00c5f244a13d41a6bb1ce4e915c0d4c22e90c53e1b",
+  "scripts/worker.py": "c65e2987ca1caa3a699fa1f3aad8b42631c87fe58c363684e1fb1961a1fb8ed3",
+  "src/tugraph.py": "5fd3113bcd464162f2adbc6e0f46bdc3b20108d963a864c783fdbcdd7443cebc",
+  "tests/test_core.py": "ad64d4b9f63c4b53d3662f6baa6aa0d2d452c9c4c57481362d297adc9e40a32b"
+ }
+}

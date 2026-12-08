@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["gcl-untrained-baselines-prefs"],
+  "steps": [
+    {"name": "switch to IMDB-BINARY", "actions": [{"click": "input[value=IMDB-BINARY]"}], "expect": [{"text": ["#case-title", "IMDB-BINARY graph"]}]},
+    {"name": "select a graph that the GIN hurt", "actions": [{"click": "#cases li:nth-child(9) button"}], "expect": [{"text": ["#case-strip", "the GIN arm hurt"]}]},
+    {"name": "compare with a second graph", "actions": [{"select": ["#compare", "0"]}], "expect": [{"visible": "#compare-strip .strip"}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 6
+}

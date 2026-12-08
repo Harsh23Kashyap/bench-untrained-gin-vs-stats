@@ -1,0 +1,501 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/run-1/PROTEINS-stats.json": "548c08c3a29e9151ed3669a4e9d8f97901c7a116c62003bda9837b1a440c4204",
+  "results/extension/run-1/PROTEINS-stats_gin.json": "52ed75b939867f9bd1f431756ec12895e61e3ae9055748db54715641bd320efd",
+  "results/extension/run-1/PROTEINS-gin.json": "8f01b87aa4ff3b306cae50aa5fbeafaa214e55a368d8d1952293388673c4d266",
+  "results/extension/run-1/IMDB-BINARY-stats.json": "9a68ec529fe823209bd25bb5a5794488d2380f0f11533db581cd6727698d3dc3",
+  "results/extension/run-1/IMDB-BINARY-stats_gin.json": "fe5ef3ef999f385449e9c382e28a819040235b6271e3f226536f5ceee2858929",
+  "results/extension/run-1/IMDB-BINARY-gin.json": "ab50aa2efd55381c31312ff962fec21c9f75eb3f9d4eb9aef9032ef3d6d01be3",
+  "results/extension/run-1/IMDB-BINARY-gin_mean.json": "cb1e5b5e634eb4a695939ba37a43c8cd9df4f3ae29570260f58d77ee5afd3d5b",
+  "results/extension/run-1/endpoint.json": "d5272eab8a44ca3d80f151cc51569ea03d648577a6e6edcdeb1c2d59dbedf55a",
+  "../../cache/datasets/tudataset/PROTEINS.zip": "2da8de15284b88edabca2888ce5444d62f364ed41159260977088c4e53d4d848",
+  "../../cache/datasets/tudataset/IMDB-BINARY.zip": "b291ec8b26d85c70faa2ba0a2433e1f407ed2ef5d0fc072d36b9a95e49a1bb27"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "PROTEINS.zip sha256 matches FEASIBILITY.md pin",
+   "ok": true,
+   "detail": "2da8de15284b88edabca2888ce5444d62f364ed41159260977088c4e53d4d848"
+  },
+  {
+   "name": "IMDB-BINARY.zip sha256 matches FEASIBILITY.md pin",
+   "ok": true,
+   "detail": "b291ec8b26d85c70faa2ba0a2433e1f407ed2ef5d0fc072d36b9a95e49a1bb27"
+  },
+  {
+   "name": "PROTEINS-stats identity",
+   "ok": true,
+   "detail": "PROTEINS/stats"
+  },
+  {
+   "name": "PROTEINS-stats n_graphs",
+   "ok": true,
+   "detail": "1113 / 1113"
+  },
+  {
+   "name": "PROTEINS-stats labels equal dataset file in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "PROTEINS-stats seeds",
+   "ok": true,
+   "detail": "0,1,2,3,4"
+  },
+  {
+   "name": "PROTEINS-stats seed 0 shape and fold consistency",
+   "ok": true,
+   "detail": "784 correct out of fold predictions; fold accuracies allow [784]"
+  },
+  {
+   "name": "PROTEINS-stats seed 1 shape and fold consistency",
+   "ok": true,
+   "detail": "786 correct out of fold predictions; fold accuracies allow [786]"
+  },
+  {
+   "name": "PROTEINS-stats seed 2 shape and fold consistency",
+   "ok": true,
+   "detail": "789 correct out of fold predictions; fold accuracies allow [789]"
+  },
+  {
+   "name": "PROTEINS-stats seed 3 shape and fold consistency",
+   "ok": true,
+   "detail": "782 correct out of fold predictions; fold accuracies allow [782]"
+  },
+  {
+   "name": "PROTEINS-stats seed 4 shape and fold consistency",
+   "ok": true,
+   "detail": "783 correct out of fold predictions; fold accuracies allow [783]"
+  },
+  {
+   "name": "PROTEINS-stats accuracy recomputed",
+   "ok": true,
+   "detail": "mean 70.5113 vs 70.5113"
+  },
+  {
+   "name": "PROTEINS-stats_gin identity",
+   "ok": true,
+   "detail": "PROTEINS/stats_gin"
+  },
+  {
+   "name": "PROTEINS-stats_gin n_graphs",
+   "ok": true,
+   "detail": "1113 / 1113"
+  },
+  {
+   "name": "PROTEINS-stats_gin labels equal dataset file in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "PROTEINS-stats_gin seeds",
+   "ok": true,
+   "detail": "0,1,2,3,4"
+  },
+  {
+   "name": "PROTEINS-stats_gin seed 0 shape and fold consistency",
+   "ok": true,
+   "detail": "832 correct out of fold predictions; fold accuracies allow [832]"
+  },
+  {
+   "name": "PROTEINS-stats_gin seed 1 shape and fold consistency",
+   "ok": true,
+   "detail": "826 correct out of fold predictions; fold accuracies allow [826]"
+  },
+  {
+   "name": "PROTEINS-stats_gin seed 2 shape and fold consistency",
+   "ok": true,
+   "detail": "828 correct out of fold predictions; fold accuracies allow [828]"
+  },
+  {
+   "name": "PROTEINS-stats_gin seed 3 shape and fold consistency",
+   "ok": true,
+   "detail": "825 correct out of fold predictions; fold accuracies allow [825]"
+  },
+  {
+   "name": "PROTEINS-stats_gin seed 4 shape and fold consistency",
+   "ok": true,
+   "detail": "814 correct out of fold predictions; fold accuracies allow [814]"
+  },
+  {
+   "name": "PROTEINS-stats_gin accuracy recomputed",
+   "ok": true,
+   "detail": "mean 74.1227 vs 74.1227"
+  },
+  {
+   "name": "PROTEINS-gin identity",
+   "ok": true,
+   "detail": "PROTEINS/gin"
+  },
+  {
+   "name": "PROTEINS-gin n_graphs",
+   "ok": true,
+   "detail": "1113 / 1113"
+  },
+  {
+   "name": "PROTEINS-gin labels equal dataset file in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "PROTEINS-gin seeds",
+   "ok": true,
+   "detail": "0,1,2,3,4"
+  },
+  {
+   "name": "PROTEINS-gin seed 0 shape and fold consistency",
+   "ok": true,
+   "detail": "817 correct out of fold predictions; fold accuracies allow [817]"
+  },
+  {
+   "name": "PROTEINS-gin seed 1 shape and fold consistency",
+   "ok": true,
+   "detail": "817 correct out of fold predictions; fold accuracies allow [817]"
+  },
+  {
+   "name": "PROTEINS-gin seed 2 shape and fold consistency",
+   "ok": true,
+   "detail": "824 correct out of fold predictions; fold accuracies allow [824]"
+  },
+  {
+   "name": "PROTEINS-gin seed 3 shape and fold consistency",
+   "ok": true,
+   "detail": "820 correct out of fold predictions; fold accuracies allow [820]"
+  },
+  {
+   "name": "PROTEINS-gin seed 4 shape and fold consistency",
+   "ok": true,
+   "detail": "823 correct out of fold predictions; fold accuracies allow [823]"
+  },
+  {
+   "name": "PROTEINS-gin accuracy recomputed",
+   "ok": true,
+   "detail": "mean 73.6889 vs 73.6889"
+  },
+  {
+   "name": "PROTEINS same labels across arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "IMDB-BINARY-stats identity",
+   "ok": true,
+   "detail": "IMDB-BINARY/stats"
+  },
+  {
+   "name": "IMDB-BINARY-stats n_graphs",
+   "ok": true,
+   "detail": "1000 / 1000"
+  },
+  {
+   "name": "IMDB-BINARY-stats labels equal dataset file in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "IMDB-BINARY-stats seeds",
+   "ok": true,
+   "detail": "0,1,2,3,4"
+  },
+  {
+   "name": "IMDB-BINARY-stats seed 0 shape and fold consistency",
+   "ok": true,
+   "detail": "648 correct out of fold predictions; fold accuracies allow [648]"
+  },
+  {
+   "name": "IMDB-BINARY-stats seed 1 shape and fold consistency",
+   "ok": true,
+   "detail": "649 correct out of fold predictions; fold accuracies allow [649]"
+  },
+  {
+   "name": "IMDB-BINARY-stats seed 2 shape and fold consistency",
+   "ok": true,
+   "detail": "656 correct out of fold predictions; fold accuracies allow [656]"
+  },
+  {
+   "name": "IMDB-BINARY-stats seed 3 shape and fold consistency",
+   "ok": true,
+   "detail": "651 correct out of fold predictions; fold accuracies allow [651]"
+  },
+  {
+   "name": "IMDB-BINARY-stats seed 4 shape and fold consistency",
+   "ok": true,
+   "detail": "653 correct out of fold predictions; fold accuracies allow [653]"
+  },
+  {
+   "name": "IMDB-BINARY-stats accuracy recomputed",
+   "ok": true,
+   "detail": "mean 65.1400 vs 65.1400"
+  },
+  {
+   "name": "IMDB-BINARY-stats_gin identity",
+   "ok": true,
+   "detail": "IMDB-BINARY/stats_gin"
+  },
+  {
+   "name": "IMDB-BINARY-stats_gin n_graphs",
+   "ok": true,
+   "detail": "1000 / 1000"
+  },
+  {
+   "name": "IMDB-BINARY-stats_gin labels equal dataset file in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "IMDB-BINARY-stats_gin seeds",
+   "ok": true,
+   "detail": "0,1,2,3,4"
+  },
+  {
+   "name": "IMDB-BINARY-stats_gin seed 0 shape and fold consistency",
+   "ok": true,
+   "detail": "719 correct out of fold predictions; fold accuracies allow [719]"
+  },
+  {
+   "name": "IMDB-BINARY-stats_gin seed 1 shape and fold consistency",
+   "ok": true,
+   "detail": "717 correct out of fold predictions; fold accuracies allow [717]"
+  },
+  {
+   "name": "IMDB-BINARY-stats_gin seed 2 shape and fold consistency",
+   "ok": true,
+   "detail": "724 correct out of fold predictions; fold accuracies allow [724]"
+  },
+  {
+   "name": "IMDB-BINARY-stats_gin seed 3 shape and fold consistency",
+   "ok": true,
+   "detail": "724 correct out of fold predictions; fold accuracies allow [724]"
+  },
+  {
+   "name": "IMDB-BINARY-stats_gin seed 4 shape and fold consistency",
+   "ok": true,
+   "detail": "717 correct out of fold predictions; fold accuracies allow [717]"
+  },
+  {
+   "name": "IMDB-BINARY-stats_gin accuracy recomputed",
+   "ok": true,
+   "detail": "mean 72.0200 vs 72.0200"
+  },
+  {
+   "name": "IMDB-BINARY-gin identity",
+   "ok": true,
+   "detail": "IMDB-BINARY/gin"
+  },
+  {
+   "name": "IMDB-BINARY-gin n_graphs",
+   "ok": true,
+   "detail": "1000 / 1000"
+  },
+  {
+   "name": "IMDB-BINARY-gin labels equal dataset file in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "IMDB-BINARY-gin seeds",
+   "ok": true,
+   "detail": "0,1,2,3,4"
+  },
+  {
+   "name": "IMDB-BINARY-gin seed 0 shape and fold consistency",
+   "ok": true,
+   "detail": "712 correct out of fold predictions; fold accuracies allow [712]"
+  },
+  {
+   "name": "IMDB-BINARY-gin seed 1 shape and fold consistency",
+   "ok": true,
+   "detail": "722 correct out of fold predictions; fold accuracies allow [722]"
+  },
+  {
+   "name": "IMDB-BINARY-gin seed 2 shape and fold consistency",
+   "ok": true,
+   "detail": "709 correct out of fold predictions; fold accuracies allow [709]"
+  },
+  {
+   "name": "IMDB-BINARY-gin seed 3 shape and fold consistency",
+   "ok": true,
+   "detail": "718 correct out of fold predictions; fold accuracies allow [718]"
+  },
+  {
+   "name": "IMDB-BINARY-gin seed 4 shape and fold consistency",
+   "ok": true,
+   "detail": "717 correct out of fold predictions; fold accuracies allow [717]"
+  },
+  {
+   "name": "IMDB-BINARY-gin accuracy recomputed",
+   "ok": true,
+   "detail": "mean 71.5600 vs 71.5600"
+  },
+  {
+   "name": "IMDB-BINARY-gin_mean identity",
+   "ok": true,
+   "detail": "IMDB-BINARY/gin_mean"
+  },
+  {
+   "name": "IMDB-BINARY-gin_mean n_graphs",
+   "ok": true,
+   "detail": "1000 / 1000"
+  },
+  {
+   "name": "IMDB-BINARY-gin_mean labels equal dataset file in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "IMDB-BINARY-gin_mean seeds",
+   "ok": true,
+   "detail": "0,1,2,3,4"
+  },
+  {
+   "name": "IMDB-BINARY-gin_mean seed 0 shape and fold consistency",
+   "ok": true,
+   "detail": "714 correct out of fold predictions; fold accuracies allow [714]"
+  },
+  {
+   "name": "IMDB-BINARY-gin_mean seed 1 shape and fold consistency",
+   "ok": true,
+   "detail": "708 correct out of fold predictions; fold accuracies allow [708]"
+  },
+  {
+   "name": "IMDB-BINARY-gin_mean seed 2 shape and fold consistency",
+   "ok": true,
+   "detail": "707 correct out of fold predictions; fold accuracies allow [707]"
+  },
+  {
+   "name": "IMDB-BINARY-gin_mean seed 3 shape and fold consistency",
+   "ok": true,
+   "detail": "714 correct out of fold predictions; fold accuracies allow [714]"
+  },
+  {
+   "name": "IMDB-BINARY-gin_mean seed 4 shape and fold consistency",
+   "ok": true,
+   "detail": "707 correct out of fold predictions; fold accuracies allow [707]"
+  },
+  {
+   "name": "IMDB-BINARY-gin_mean accuracy recomputed",
+   "ok": true,
+   "detail": "mean 71.0000 vs 71.0000"
+  },
+  {
+   "name": "IMDB-BINARY same labels across arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "PROTEINS primary endpoint recomputed",
+   "ok": true,
+   "detail": "diff 3.6119 CI [1.3303, 5.8934] vs 3.6119"
+  },
+  {
+   "name": "PROTEINS verdict",
+   "ok": true,
+   "detail": "inconclusive vs inconclusive (CI half-width above precision floor)"
+  },
+  {
+   "name": "IMDB-BINARY primary endpoint recomputed",
+   "ok": true,
+   "detail": "diff 6.8800 CI [4.2638, 9.4962] vs 6.8800"
+  },
+  {
+   "name": "IMDB-BINARY verdict",
+   "ok": true,
+   "detail": "inconclusive vs inconclusive (CI half-width above precision floor)"
+  },
+  {
+   "name": "mechanism check recomputed",
+   "ok": true,
+   "detail": "diff -0.5600 CI [-1.1273, 0.0073]"
+  },
+  {
+   "name": "hypothesis verdict",
+   "ok": true,
+   "detail": "inconclusive vs inconclusive"
+  },
+  {
+   "name": "7 receipts, all exit 0, output paths match",
+   "ok": true,
+   "detail": "7 receipts"
+  },
+  {
+   "name": "progress.jsonl has 7 arms, all exit 0",
+   "ok": true,
+   "detail": "7 lines"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder graphs (reverse y and predictions in PROTEINS stats_gin)",
+   "rejected": true
+  },
+  {
+   "name": "swap two graphs' predictions in IMDB-BINARY stats seed 0",
+   "rejected": true
+  },
+  {
+   "name": "score change: PROTEINS endpoint diff +0.05 points",
+   "rejected": true
+  },
+  {
+   "name": "score change: IMDB-BINARY gin seed 2 accuracy +0.1",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop last graph from PROTEINS stats",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop seed 4 from IMDB-BINARY gin_mean",
+   "rejected": true
+  },
+  {
+   "name": "label flip: graph 10 in IMDB-BINARY stats_gin",
+   "rejected": true
+  },
+  {
+   "name": "prediction flip: graph 5 seed 1 in PROTEINS gin",
+   "rejected": true
+  },
+  {
+   "name": "verdict change: IMDB-BINARY to tie",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "PROTEINS": {
+    "diff_pts": 3.6118598382749325,
+    "ci95": [
+     1.3302938855511957,
+     5.89342579099867
+    ],
+    "discordant_per_seed_mean": 211.4,
+    "verdict": "inconclusive"
+   },
+   "IMDB-BINARY": {
+    "diff_pts": 6.88,
+    "ci95": [
+     4.263824152503309,
+     9.49617584749669
+    ],
+    "discordant_per_seed_mean": 224.4,
+    "verdict": "inconclusive"
+   }
+  },
+  "mechanism_check": {
+   "diff_pts": -0.56,
+   "ci95": [
+    -1.1272843076674393,
+    0.007284307667439149
+   ]
+  },
+  "hypothesis": "inconclusive"
+ },
+ "notes": [
+  "Verdict order (discordant floor, precision floor, tie, gain, loss) is read from PROTOCOL.md; PROTOCOL.md does not state the order between tie and gain, which does not matter here because both datasets fail the precision floor.",
+  "Fold membership is not stored in the raw outputs, so each seed's exact correct count is checked against every assignment of the 10 fold sizes (n//10 or n//10 + 1) that makes each fold accuracy an integer count."
+ ]
+}

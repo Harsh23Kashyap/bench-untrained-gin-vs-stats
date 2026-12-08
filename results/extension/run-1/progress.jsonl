@@ -1,0 +1,7 @@
+{"time": "2026-12-05T16:48:43", "dataset": "PROTEINS", "arm": "stats", "returncode": 0, "seconds": 11.023}
+{"time": "2026-12-05T17:12:26", "dataset": "PROTEINS", "arm": "stats_gin", "returncode": 0, "seconds": 1423.15}
+{"time": "2026-12-05T17:22:20", "dataset": "PROTEINS", "arm": "gin", "returncode": 0, "seconds": 594.139}
+{"time": "2026-12-05T17:22:25", "dataset": "IMDB-BINARY", "arm": "stats", "returncode": 0, "seconds": 5.017}
+{"time": "2026-12-05T17:25:58", "dataset": "IMDB-BINARY", "arm": "stats_gin", "returncode": 0, "seconds": 213.263}
+{"time": "2026-12-05T17:26:19", "dataset": "IMDB-BINARY", "arm": "gin", "returncode": 0, "seconds": 20.928}
+{"time": "2026-12-05T17:26:33", "dataset": "IMDB-BINARY", "arm": "gin_mean", "returncode": 0, "seconds": 13.937}

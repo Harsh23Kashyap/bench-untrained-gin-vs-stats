@@ -1,0 +1,12 @@
+# Structural numbers in the page text, not results
+# arXiv identifier
+2509
+# counts of things in the method: statistics vector length, datasets, list size, seed threshold, folds, zero reference
+7
+2
+8
+4
+10
+0
+# confidence level
+95

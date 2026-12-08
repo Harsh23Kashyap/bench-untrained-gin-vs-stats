@@ -1,0 +1,1485 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On PROTEINS (1,113 graphs, 5 seeds), adding the untrained GIN embedding to the statistics vector raised probe accuracy by +3.61 points, 95% CI [+1.33, +5.89], ruled inconclusive because the 2.28-point half-width exceeds the sealed 2.0-point floor.",
+   "display_values": [
+    "1,113",
+    "5",
+    "3.61",
+    "1.33",
+    "5.89",
+    "2.28",
+    "2.0"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "On IMDB-BINARY (1,000 graphs, 5 seeds), the same concatenation raised accuracy by +6.88 points, 95% CI [+4.26, +9.50], half-width 2.62 points, also inconclusive.",
+   "display_values": [
+    "1,000",
+    "5",
+    "6.88",
+    "4.26",
+    "9.50",
+    "2.62"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Discordant graphs per seed averaged 211.4 on PROTEINS and 224.4 on IMDB-BINARY.",
+   "display_values": [
+    "211.4",
+    "224.4"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Mean accuracy over 5 seeds on PROTEINS: statistics 70.51, statistics plus GIN 74.12, GIN 73.69; on IMDB-BINARY: statistics 65.14, statistics plus GIN 72.02, GIN 71.56, GIN with mean pooling 71.00.",
+   "display_values": [
+    "5",
+    "70.51",
+    "74.12",
+    "73.69",
+    "65.14",
+    "72.02",
+    "71.56",
+    "71.00"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The predicted IMDB-BINARY tie inside a 3.0-point margin failed: the whole interval lies above +3.0.",
+   "display_values": [
+    "3.0"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Mean pooling minus sum pooling on IMDB-BINARY was -0.56 points, 95% CI [-1.13, +0.01], so the size-signal explanation is not supported.",
+   "display_values": [
+    "0.56",
+    "1.13",
+    "0.01"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Against Table 2 of arXiv 2509.01541v1, our PROTEINS GIN scored 73.69 (paper 74.61) and statistics 70.51 (paper 73.80); our IMDB-BINARY GIN scored 71.56 (paper 68.20) and statistics 65.14 (paper 70.06).",
+   "display_values": [
+    "73.69",
+    "74.61",
+    "70.51",
+    "73.80",
+    "71.56",
+    "68.20",
+    "65.14",
+    "70.06"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "On IMDB-BINARY the paper reports statistics 1.86 points above the untrained GIN; we find the GIN 6.42 points above statistics, which we read as a difference in setup: our statistics vector scores 4.92 points below the paper's on IMDB-BINARY and 3.29 below on PROTEINS.",
+   "display_values": [
+    "1.86",
+    "6.42",
+    "4.92",
+    "3.29"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the 188-graph MUTAG development slice both arms matched Table 2 within 3.0 points: GIN 88.73 versus 88.26, statistics 87.15 versus 86.19.",
+   "display_values": [
+    "188",
+    "3.0",
+    "88.73",
+    "88.26",
+    "87.15",
+    "86.19"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A separately written validator recomputed both endpoints, the mechanism check, 35 per-seed accuracies and every discordant count from raw predictions, all matching, and rejected 9 of 9 planted corruptions.",
+   "display_values": [
+    "35",
+    "9"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A clean rerun of 5 of 7 arms reproduced 120 of 120 compared fields exactly; the PROTEINS statistics plus GIN and GIN arms are unrun in the rerun.",
+   "display_values": [
+    "5",
+    "7",
+    "120"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "LinearSVC convergence warnings were at most 6 of 50 folds per arm (PROTEINS statistics plus GIN), under the 20% caveat level.",
+   "display_values": [
+    "6",
+    "50",
+    "20%"
+   ]
+  }
+ ],
+ "primary": {
+  "PROTEINS": {
+   "diff_pts": 3.6118598382749325,
+   "ci95": [
+    1.3302938855511957,
+    5.89342579099867
+   ],
+   "per_seed_diff": [
+    4.31266846361186,
+    3.5938903863432166,
+    3.5040431266846364,
+    3.8634321653189576,
+    2.785265049415993
+   ]
+  },
+  "IMDB-BINARY": {
+   "diff_pts": 6.88,
+   "ci95": [
+    4.26382415250331,
+    9.49617584749669
+   ],
+   "per_seed_diff": [
+    7.1,
+    6.800000000000001,
+    6.800000000000001,
+    7.3,
+    6.4
+   ]
+  }
+ },
+ "datasets": {
+  "PROTEINS": {
+   "n_graphs": 1113,
+   "arms": [
+    "stats",
+    "stats_gin",
+    "gin"
+   ],
+   "helped_total": 106,
+   "hurt_total": 57,
+   "cases": [
+    {
+     "graph": 14,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 20,
+     "mean_degree": 3.6,
+     "hist": [
+      0.95,
+      0.05,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 34,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 27,
+     "mean_degree": 3.4815,
+     "hist": [
+      0.963,
+      0.037,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 35,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 23,
+     "mean_degree": 3.3043,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 79,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 23,
+     "mean_degree": 3.3913,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 109,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 28,
+     "mean_degree": 3.3571,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       0,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 112,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 18,
+     "mean_degree": 4.2222,
+     "hist": [
+      0.8333,
+      0.1667,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 206,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 55,
+     "mean_degree": 2.8,
+     "hist": [
+      0.9818,
+      0.0182,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 217,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 23,
+     "mean_degree": 3.3043,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 4,
+     "label": 0,
+     "group": "gin hurt",
+     "nodes": 11,
+     "mean_degree": 3.8182,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 15,
+     "label": 0,
+     "group": "gin hurt",
+     "nodes": 40,
+     "mean_degree": 3.35,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 47,
+     "label": 0,
+     "group": "gin hurt",
+     "nodes": 19,
+     "mean_degree": 4.0,
+     "hist": [
+      0.8947,
+      0.1053,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 50,
+     "label": 0,
+     "group": "gin hurt",
+     "nodes": 11,
+     "mean_degree": 4.0,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 58,
+     "label": 0,
+     "group": "gin hurt",
+     "nodes": 19,
+     "mean_degree": 4.0,
+     "hist": [
+      0.8947,
+      0.1053,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 67,
+     "label": 0,
+     "group": "gin hurt",
+     "nodes": 10,
+     "mean_degree": 3.8,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       0,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 94,
+     "label": 0,
+     "group": "gin hurt",
+     "nodes": 12,
+     "mean_degree": 3.8333,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 103,
+     "label": 0,
+     "group": "gin hurt",
+     "nodes": 24,
+     "mean_degree": 3.6667,
+     "hist": [
+      0.9583,
+      0.0417,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "IMDB-BINARY": {
+   "n_graphs": 1000,
+   "arms": [
+    "stats",
+    "stats_gin",
+    "gin",
+    "gin_mean"
+   ],
+   "helped_total": 119,
+   "hurt_total": 56,
+   "cases": [
+    {
+     "graph": 0,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 20,
+     "mean_degree": 7.3,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      "gin_mean": [
+       1,
+       1,
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 1,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 32,
+     "mean_degree": 8.0,
+     "hist": [
+      0.9375,
+      0.0625,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin_mean": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 3,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 35,
+     "mean_degree": 7.6,
+     "hist": [
+      0.9429,
+      0.0571,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin_mean": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 17,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 12,
+     "mean_degree": 7.0,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       0,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin_mean": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 20,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 30,
+     "mean_degree": 6.9333,
+     "hist": [
+      0.9667,
+      0.0333,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin_mean": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 23,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 15,
+     "mean_degree": 6.6667,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       0,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       0,
+       1,
+       1,
+       1,
+       0
+      ],
+      "gin_mean": [
+       0,
+       0,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 25,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 13,
+     "mean_degree": 6.7692,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       0,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin_mean": [
+       0,
+       1,
+       1,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 27,
+     "label": 0,
+     "group": "gin helped",
+     "nodes": 32,
+     "mean_degree": 8.0,
+     "hist": [
+      0.9375,
+      0.0625,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stats_gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "gin_mean": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "graph": 452,
+     "label": 0,
+     "group": "gin hurt",
+     "nodes": 136,
+     "mean_degree": 18.3676,
+     "hist": [
+      0.875,
+      0.0809,
+      0.0294,
+      0.0074,
+      0.0074
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       1,
+       0,
+       0,
+       1,
+       0
+      ],
+      "gin_mean": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 524,
+     "label": 1,
+     "group": "gin hurt",
+     "nodes": 19,
+     "mean_degree": 7.0526,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin_mean": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 529,
+     "label": 1,
+     "group": "gin hurt",
+     "nodes": 24,
+     "mean_degree": 7.0833,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       0
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin_mean": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 533,
+     "label": 1,
+     "group": "gin hurt",
+     "nodes": 12,
+     "mean_degree": 7.0,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin_mean": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 546,
+     "label": 1,
+     "group": "gin hurt",
+     "nodes": 14,
+     "mean_degree": 7.0,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin_mean": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 554,
+     "label": 1,
+     "group": "gin hurt",
+     "nodes": 17,
+     "mean_degree": 6.8235,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin_mean": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 556,
+     "label": 1,
+     "group": "gin hurt",
+     "nodes": 23,
+     "mean_degree": 6.9565,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gin_mean": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "graph": 568,
+     "label": 1,
+     "group": "gin hurt",
+     "nodes": 13,
+     "mean_degree": 7.0769,
+     "hist": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "correct": {
+      "stats": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "stats_gin": [
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "gin": [
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "gin_mean": [
+       0,
+       0,
+       1,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "data_sha256": "99f99a0502184d54e7ea89a62d863f6e701cab32872c96e131551042db939c46"
+}

@@ -1,0 +1,75 @@
+{
+ "paper": {
+  "title": "Graph Contrastive Learning versus Untrained Baselines: The Role of Dataset Size",
+  "version": "arXiv v1",
+  "url": "https://arxiv.org/abs/2509.01541v1",
+  "pdf_sha256": "2153c6dd78d2164c64df1437f38ffd346c4b3e90b6265d7eafae5b18cc798cf2"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction (with Related Work paragraph)",
+  "2 Benchmarking GCL with Simple Baselines",
+  "Figure 1",
+  "5 Conclusion",
+  "B Background on GCL (JOAO, SimGRACE part on page 9)",
+  "C.1 Evaluation Protocol and Dataset Statistics",
+  "Table 1",
+  "C.2 Detailed benchmarking results: TU datasets",
+  "Table 2",
+  "Table 3",
+  "F Reproducibility Statement"
+ ],
+ "pages_total": 12,
+ "pages_read": 6,
+ "pages_read_list": [
+  1,
+  2,
+  4,
+  9,
+  10,
+  12
+ ],
+ "pages_skimmed": 6,
+ "pages_skimmed_list": [
+  3,
+  5,
+  6,
+  7,
+  8,
+  11
+ ],
+ "figures_total": 4,
+ "figures_inspected": [
+  "Figure 1 (rendered from src/figs/heatmaps_tu_delta_shared.pdf as an image)",
+  "Table 1",
+  "Table 2",
+  "Table 3"
+ ],
+ "code": {
+  "repo": "none released (Appendix F: code to be released upon acceptance)",
+  "commit": "",
+  "license": "",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "Section 3 ogbg-molhiv scaling and Figure 2, Appendix D",
+   "reason": "not the reproduced result; skimmed"
+  },
+  {
+   "path": "Section 4 synthetic study and Figure 3, Appendix E",
+   "reason": "not the reproduced result; skimmed"
+  },
+  {
+   "path": "References (pages 5 to 8)",
+   "reason": "skimmed"
+  }
+ ],
+ "open_questions": [
+  "Which Table 2 GCL rows were run by the authors and which were quoted from prior papers? The text says prior numbers are quoted where settings match but does not mark rows.",
+  "Untrained GIN: input features for social datasets without node labels (IMDB-B, COLLAB, RDT-B) are not stated in the TU section.",
+  "SVM C grid and whether the untrained encoder seed changes per run are not stated.",
+  "Handcrafted statistics: degree histogram bin edges for the 5 bins are not stated."
+ ]
+}

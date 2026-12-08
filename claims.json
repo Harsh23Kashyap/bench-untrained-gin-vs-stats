@@ -1,0 +1,185 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On PROTEINS (1,113 graphs, 5 seeds), adding the untrained GIN embedding to the statistics vector raised probe accuracy by +3.61 points, 95% CI [+1.33, +5.89], ruled inconclusive because the 2.28-point half-width exceeds the sealed 2.0-point floor.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/endpoint.json#/primary/PROTEINS",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "1,113",
+    "5",
+    "3.61",
+    "1.33",
+    "5.89",
+    "2.28",
+    "2.0"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "On IMDB-BINARY (1,000 graphs, 5 seeds), the same concatenation raised accuracy by +6.88 points, 95% CI [+4.26, +9.50], half-width 2.62 points, also inconclusive.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/endpoint.json#/primary/IMDB-BINARY"
+   ],
+   "display_values": [
+    "1,000",
+    "5",
+    "6.88",
+    "4.26",
+    "9.50",
+    "2.62"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Discordant graphs per seed averaged 211.4 on PROTEINS and 224.4 on IMDB-BINARY.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/endpoint.json#/primary/PROTEINS/discordant_per_seed_mean",
+    "results/extension/run-1/endpoint.json#/primary/IMDB-BINARY/discordant_per_seed_mean"
+   ],
+   "display_values": [
+    "211.4",
+    "224.4"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Mean accuracy over 5 seeds on PROTEINS: statistics 70.51, statistics plus GIN 74.12, GIN 73.69; on IMDB-BINARY: statistics 65.14, statistics plus GIN 72.02, GIN 71.56, GIN with mean pooling 71.00.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/endpoint.json#/accuracy"
+   ],
+   "display_values": [
+    "5",
+    "70.51",
+    "74.12",
+    "73.69",
+    "65.14",
+    "72.02",
+    "71.56",
+    "71.00"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The predicted IMDB-BINARY tie inside a 3.0-point margin failed: the whole interval lies above +3.0.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/endpoint.json#/primary/IMDB-BINARY/ci95",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "3.0"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Mean pooling minus sum pooling on IMDB-BINARY was -0.56 points, 95% CI [-1.13, +0.01], so the size-signal explanation is not supported.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/endpoint.json#/mechanism_check"
+   ],
+   "display_values": [
+    "0.56",
+    "1.13",
+    "0.01"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Against Table 2 of arXiv 2509.01541v1, our PROTEINS GIN scored 73.69 (paper 74.61) and statistics 70.51 (paper 73.80); our IMDB-BINARY GIN scored 71.56 (paper 68.20) and statistics 65.14 (paper 70.06).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/endpoint.json#/accuracy",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "73.69",
+    "74.61",
+    "70.51",
+    "73.80",
+    "71.56",
+    "68.20",
+    "65.14",
+    "70.06"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "On IMDB-BINARY the paper reports statistics 1.86 points above the untrained GIN; we find the GIN 6.42 points above statistics, which we read as a difference in setup: our statistics vector scores 4.92 points below the paper's on IMDB-BINARY and 3.29 below on PROTEINS.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/endpoint.json#/accuracy",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "1.86",
+    "6.42",
+    "4.92",
+    "3.29"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the 188-graph MUTAG development slice both arms matched Table 2 within 3.0 points: GIN 88.73 versus 88.26, statistics 87.15 versus 86.19.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline/MUTAG-gin.json",
+    "results/baseline/MUTAG-stats.json"
+   ],
+   "display_values": [
+    "188",
+    "3.0",
+    "88.73",
+    "88.26",
+    "87.15",
+    "86.19"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A separately written validator recomputed both endpoints, the mechanism check, 35 per-seed accuracies and every discordant count from raw predictions, all matching, and rejected 9 of 9 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "35",
+    "9"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A clean rerun of 5 of 7 arms reproduced 120 of 120 compared fields exactly; the PROTEINS statistics plus GIN and GIN arms are unrun in the rerun.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "5",
+    "7",
+    "120"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "LinearSVC convergence warnings were at most 6 of 50 folds per arm (PROTEINS statistics plus GIN), under the 20% caveat level.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/PROTEINS-stats_gin.json#/seeds",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "6",
+    "50",
+    "20%"
+   ]
+  }
+ ]
+}

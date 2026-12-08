@@ -1,0 +1,5 @@
+{"dataset": "IMDB-BINARY", "arm": "stats", "returncode": 0, "seconds": 6}
+{"dataset": "PROTEINS", "arm": "stats", "returncode": 0, "seconds": 6}
+{"dataset": "IMDB-BINARY", "arm": "gin_mean", "returncode": 0, "seconds": 18}
+{"dataset": "IMDB-BINARY", "arm": "gin", "returncode": 0, "seconds": 24}
+{"dataset": "IMDB-BINARY", "arm": "stats_gin", "returncode": 0, "seconds": 222}

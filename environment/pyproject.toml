@@ -1,0 +1,10 @@
+[project]
+name = "bench-untrained-gin-vs-stats-env"
+version = "0.1.0"
+requires-python = "==3.14.*"
+dependencies = [
+  "numpy==2.3.5",
+  "scipy==1.16.3",
+  "scikit-learn==1.9.1",
+  "pytest==8.4.2",
+]

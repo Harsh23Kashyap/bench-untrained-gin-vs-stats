@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/gcl-untrained-case-proteins-14.json"
+exit 0
+export check PASS
+

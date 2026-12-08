@@ -1,0 +1,20 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_extension.py",
+ "started": "2026-12-05T16:41:54+0530",
+ "finished": "2026-12-05T17:26:33+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/run-1/IMDB-BINARY-gin.json",
+  "results/extension/run-1/IMDB-BINARY-gin_mean.json",
+  "results/extension/run-1/IMDB-BINARY-stats.json",
+  "results/extension/run-1/IMDB-BINARY-stats_gin.json",
+  "results/extension/run-1/PROTEINS-gin.json",
+  "results/extension/run-1/PROTEINS-stats.json",
+  "results/extension/run-1/PROTEINS-stats_gin.json",
+  "results/extension/run-1/endpoint.json",
+  "results/extension/run-1/progress.jsonl",
+  "results/extension-run-1.log"
+ ],
+ "receipts": 7
+}
