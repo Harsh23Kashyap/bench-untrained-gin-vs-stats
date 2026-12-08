@@ -65,9 +65,10 @@
               <button id="play" type="button">Step through the seeds</button>
               <span id="playstate">paused</span>
             </p>
-            <label class="compare">Compare with
+            <div class="compare">
+              <label for="compare">Compare with</label>
               <select id="compare"></select>
-            </label>
+            </div>
             <div id="compare-strip"></div>
             <p><button id="export" type="button">Export this case as JSON</button></p>
             <p class="small">The file carries the data hash and claim ids; <code>website/tools/check_export.py</code> checks it against the saved run files.</p>
@@ -136,5 +137,6 @@
     <p>An independent study of Graph Contrastive Learning versus Untrained Baselines: The Role of Dataset Size; not affiliated with or endorsed by its authors.</p>
   </footer>
   <script type="module" src="/src/main.ts"></script>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/bench-untrained-gin-vs-stats">Source and supplied research evidence</a></p>
 </body>
 </html>
