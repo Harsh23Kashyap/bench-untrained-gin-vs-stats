@@ -111,5 +111,5 @@
   "website/tools/check_export.py": "eca85eade99d6b91c7d02d309851fb46d8b272660a4dc2fc7f760b454a7f4ae1",
   "website/tools/check_phone_text.mjs": "7233490b378f72a79039cf81f2d59515da2a8ab4484e47990be2c68f80a5b50c",
   "website/tsconfig.json": "24d472718df07f65d8cbebe7ea2462276ec309992bf73570b922a7dbab8576d9",
-  "website/vite.config.ts": "407b68b9750ce3756c8faa6354f09863f1df544f55a2cf5a1815e2e16163bbbb"
+  "website/vite.config.ts": "1b9b45f1d4f34b01959aae1a3e6251ccc27cda4a31690a8ec45362c7630859c9"
 }
